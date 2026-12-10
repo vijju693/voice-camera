@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vijju Voice Camera</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     WELCOME / CURTAIN SCREEN
+====================================================== -->
+
+<section id="welcomeScreen"
+         class="welcome-screen">
+
+
+    <!-- LEFT CURTAIN -->
+
+    <div class="curtain curtain-left">
+
+        <div class="curtain-folds"></div>
+
+    </div>
+
+
+    <!-- RIGHT CURTAIN -->
+
+    <div class="curtain curtain-right">
+
+        <div class="curtain-folds"></div>
+
+    </div>
+
+
+    <!-- WELCOME CONTENT -->
+
+    <div class="welcome-content">
+
+        <div class="logo-circle">
+
+            📷
+
+        </div>
+
+
+        <h1>
+            Welcome to
+            <span>Voice Camera</span>
+        </h1>
+
+
+        <p class="welcome-subtitle">
+
+            A smart camera controlled by your voice
+
+        </p>
+
+
+        <div class="countdown-container">
+
+            <div id="countdown">
+
+                5
+
+            </div>
+
+        </div>
+
+
+        <p id="welcomeMessage">
+
+            Your camera experience is starting...
+
+        </p>
+
+
+        <div class="loading-line">
+
+            <div id="loadingBar"></div>
+
+        </div>
+
+
+        <div class="welcome-features">
+
+            <span>🎤 Voice Control</span>
+
+            <span>📸 HD Photos</span>
+
+            <span>✨ Smart Effects</span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CAMERA SCREEN
+====================================================== -->
+
+<section id="cameraScreen"
+         class="camera-screen hidden">
+
+
+    <!-- TOP BAR -->
+
+    <header class="top-bar">
+
+        <div class="brand">
+
+            📷
+
+            <span>
+                Voice Camera
+            </span>
+
+        </div>
+
+
+        <div class="live-indicator">
+
+            <span class="live-dot"></span>
+
+            LIVE
+
+        </div>
+
+    </header>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <div class="heading-area">
+
+            <h1>
+                Your Voice.
+                <span>Your Camera.</span>
+            </h1>
+
+
+            <p>
+
+                Speak an effect name or say
+                <strong>"Capture"</strong>
+
+            </p>
+
+        </div>
+
+
+
+        <!-- CAMERA -->
+
+        <div class="camera-wrapper">
+
+
+            <video id="video"
+                   autoplay
+                   playsinline>
+            </video>
+
+
+            <!-- CAMERA FRAME -->
+
+            <div class="camera-frame">
+
+                <span class="corner top-left"></span>
+
+                <span class="corner top-right"></span>
+
+                <span class="corner bottom-left"></span>
+
+                <span class="corner bottom-right"></span>
+
+            </div>
+
+
+            <!-- HD LABEL -->
+
+            <div class="hd-label">
+
+                HD
+
+            </div>
+
+
+            <!-- EFFECT LABEL -->
+
+            <div class="camera-effect-label"
+                 id="cameraEffectLabel">
+
+                NORMAL
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- EFFECT INFORMATION -->
+
+        <div class="effect-panel">
+
+
+            <div class="current-effect">
+
+                <span>
+                    Current Effect
+                </span>
+
+
+                <strong id="effectName">
+
+                    Normal
+
+                </strong>
+
+            </div>
+
+
+
+            <div class="voice-panel">
+
+                <div class="voice-icon">
+
+                    🎤
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        VOICE COMMAND
+                    </small>
+
+
+                    <p id="commandStatus">
+
+                        Listening...
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- COMMAND HELP -->
+
+        <div class="commands-section">
+
+
+            <h3>
+
+                🎤 Try saying
+
+            </h3>
+
+
+            <div class="command-list">
+
+                <div>
+                    <span>📸</span>
+                    Capture
+                </div>
+
+
+                <div>
+                    <span>🌫️</span>
+                    Blur
+                </div>
+
+
+                <div>
+                    <span>⚫</span>
+                    Black & White
+                </div>
+
+
+                <div>
+                    <span>✨</span>
+                    Sepia
+                </div>
+
+
+                <div>
+                    <span>🔄</span>
+                    Normal
+                </div>
+
+
+                <div>
+                    <span>💫</span>
+                    Vijju
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- EFFECTS -->
+
+        <div class="effects-section">
+
+
+            <h3>
+
+                ✨ Available Effects
+
+            </h3>
+
+
+            <div class="effects-grid">
+
+
+                <div class="effect-card">
+                    <span>◉</span>
+                    Normal
+                </div>
+
+
+                <div class="effect-card">
+                    <span>🌫️</span>
+                    Blur
+                </div>
+
+
+                <div class="effect-card">
+                    <span>⚫</span>
+                    B&W
+                </div>
+
+
+                <div class="effect-card">
+                    <span>📜</span>
+                    Sepia
+                </div>
+
+
+                <div class="effect-card">
+                    <span>☀️</span>
+                    Bright
+                </div>
+
+
+                <div class="effect-card">
+                    <span>🌙</span>
+                    Dark
+                </div>
+
+
+                <div class="effect-card">
+                    <span>🔄</span>
+                    Negative
+                </div>
+
+
+                <div class="effect-card">
+                    <span>🌈</span>
+                    Colorful
+                </div>
+
+
+                <div class="effect-card">
+                    <span>🎬</span>
+                    Cinematic
+                </div>
+
+
+                <div class="effect-card">
+                    <span>🔥</span>
+                    Warm
+                </div>
+
+
+                <div class="effect-card">
+                    <span>❄️</span>
+                    Cool
+                </div>
+
+
+                <div class="effect-card">
+                    <span>💎</span>
+                    Dream
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PHOTO RESULT -->
+
+        <div id="photoSection"
+             class="photo-section hidden">
+
+
+            <div class="photo-title">
+
+                <span>📸</span>
+
+                <div>
+
+                    <h2>
+                        Your Photo
+                    </h2>
+
+                    <p id="photoEffect">
+                        Captured in Normal
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="photo-preview">
+
+                <img id="capturedPhoto"
+                     alt="Captured photo">
+
+            </div>
+
+
+            <div class="photo-actions">
+
+
+                <a id="downloadButton"
+                   class="download-button"
+                   download="voice-camera-hd.png">
+
+                    ⬇️ Download HD Photo
+
+                </a>
+
+
+                <button id="retakeButton"
+                        class="retake-button">
+
+                    🔄 Capture Again
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- HIDDEN CANVAS -->
+
+        <canvas id="canvas"></canvas>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            ✨ Voice Camera • Smart • Hands-Free • Creative
+        </p>
+
+    </footer>
+
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

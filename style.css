@@ -1,0 +1,1281 @@
+/* =====================================================
+   RESET
+====================================================== */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        #080b16;
+
+    color: white;
+
+    min-height: 100vh;
+
+}
+
+
+/* =====================================================
+   COMMON
+====================================================== */
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+/* =====================================================
+   WELCOME SCREEN
+====================================================== */
+
+.welcome-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #24204d 0%,
+            #0b1022 45%,
+            #050711 100%
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 1000;
+
+}
+
+
+/* =====================================================
+   CURTAINS
+====================================================== */
+
+.curtain {
+
+    position: absolute;
+
+    top: 0;
+
+    width: 51%;
+
+    height: 100%;
+
+    z-index: 5;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #420018 0px,
+            #78002c 25px,
+            #a30040 45px,
+            #5a001f 70px
+        );
+
+    box-shadow:
+        inset 0 0 80px
+        rgba(0,0,0,0.7);
+
+}
+
+
+.curtain-left {
+
+    left: 0;
+
+    animation:
+        curtainLeft 2.5s
+        ease-in-out
+        5s
+        forwards;
+
+}
+
+
+.curtain-right {
+
+    right: 0;
+
+    animation:
+        curtainRight 2.5s
+        ease-in-out
+        5s
+        forwards;
+
+}
+
+
+@keyframes curtainLeft {
+
+    to {
+
+        transform:
+            translateX(-100%);
+
+    }
+
+}
+
+
+@keyframes curtainRight {
+
+    to {
+
+        transform:
+            translateX(100%);
+
+    }
+
+}
+
+
+/* =====================================================
+   CURTAIN FOLDS
+====================================================== */
+
+.curtain::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    bottom: 0;
+
+    right: 20px;
+
+    width: 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.15),
+            transparent
+        );
+
+}
+
+
+/* =====================================================
+   WELCOME CONTENT
+====================================================== */
+
+.welcome-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    width: 90%;
+
+    max-width: 750px;
+
+    padding: 40px;
+
+}
+
+
+.logo-circle {
+
+    width: 100px;
+
+    height: 100px;
+
+    margin: auto;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 50%;
+
+    font-size: 48px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00e5ff,
+            #7c3aed
+        );
+
+    box-shadow:
+        0 0 50px
+        rgba(0,229,255,0.35);
+
+    animation:
+        logoFloat 2s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes logoFloat {
+
+    50% {
+
+        transform:
+            translateY(-10px);
+
+    }
+
+}
+
+
+.welcome-content h1 {
+
+    margin-top: 25px;
+
+    font-size: clamp(
+        36px,
+        6vw,
+        64px
+    );
+
+    letter-spacing: -2px;
+
+}
+
+
+.welcome-content h1 span {
+
+    display: block;
+
+    background:
+        linear-gradient(
+            90deg,
+            #22d3ee,
+            #a78bfa,
+            #f472b6
+        );
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+}
+
+
+.welcome-subtitle {
+
+    margin-top: 15px;
+
+    color: #cbd5e1;
+
+    font-size: 19px;
+
+}
+
+
+/* =====================================================
+   COUNTDOWN
+====================================================== */
+
+.countdown-container {
+
+    margin: 30px auto 15px;
+
+}
+
+
+#countdown {
+
+    font-size: 65px;
+
+    font-weight: 800;
+
+    background:
+        linear-gradient(
+            135deg,
+            #22d3ee,
+            #8b5cf6
+        );
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+}
+
+
+#welcomeMessage {
+
+    color: #94a3b8;
+
+}
+
+
+/* =====================================================
+   LOADING BAR
+====================================================== */
+
+.loading-line {
+
+    width: 280px;
+
+    height: 5px;
+
+    margin:
+        20px auto;
+
+    background:
+        rgba(255,255,255,0.1);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+
+#loadingBar {
+
+    height: 100%;
+
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #22d3ee,
+            #8b5cf6,
+            #f472b6
+        );
+
+    animation:
+        loading 5s
+        linear
+        forwards;
+
+}
+
+
+@keyframes loading {
+
+    to {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =====================================================
+   WELCOME FEATURES
+====================================================== */
+
+.welcome-features {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+}
+
+
+.welcome-features span {
+
+    padding:
+        9px
+        15px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.1);
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.05);
+
+    font-size: 14px;
+
+}
+
+
+/* =====================================================
+   CAMERA SCREEN
+====================================================== */
+
+.camera-screen {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #182344,
+            #080b16 60%
+        );
+
+}
+
+
+/* =====================================================
+   TOP BAR
+====================================================== */
+
+.top-bar {
+
+    height: 70px;
+
+    padding:
+        0 5%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    background:
+        rgba(8,11,22,0.8);
+
+    backdrop-filter:
+        blur(15px);
+
+}
+
+
+.brand {
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+}
+
+
+.live-indicator {
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: #ef4444;
+
+}
+
+
+.live-dot {
+
+    display: inline-block;
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ef4444;
+
+    margin-right: 5px;
+
+    animation:
+        livePulse 1s
+        infinite;
+
+}
+
+
+@keyframes livePulse {
+
+    50% {
+
+        opacity: 0.2;
+
+    }
+
+}
+
+
+/* =====================================================
+   MAIN
+====================================================== */
+
+.main-content {
+
+    width: 94%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding:
+        45px 0 60px;
+
+}
+
+
+.heading-area {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+.heading-area h1 {
+
+    font-size:
+        clamp(
+            30px,
+            5vw,
+            48px
+        );
+
+}
+
+
+.heading-area h1 span {
+
+    color: #22d3ee;
+
+}
+
+
+.heading-area p {
+
+    margin-top: 10px;
+
+    color: #94a3b8;
+
+}
+
+
+/* =====================================================
+   CAMERA
+====================================================== */
+
+.camera-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 1000px;
+
+    margin: auto;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background: #000;
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,0.6);
+
+}
+
+
+#video {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    min-height: 300px;
+
+    object-fit: cover;
+
+    transform:
+        scaleX(-1);
+
+    transition:
+        filter 0.35s
+        ease;
+
+}
+
+
+/* =====================================================
+   CAMERA FRAME
+====================================================== */
+
+.camera-frame {
+
+    position: absolute;
+
+    inset: 18px;
+
+    pointer-events: none;
+
+}
+
+
+.corner {
+
+    position: absolute;
+
+    width: 45px;
+
+    height: 45px;
+
+    border-color:
+        rgba(255,255,255,0.8);
+
+}
+
+
+.top-left {
+
+    top: 0;
+
+    left: 0;
+
+    border-top:
+        3px solid;
+
+    border-left:
+        3px solid;
+
+}
+
+
+.top-right {
+
+    top: 0;
+
+    right: 0;
+
+    border-top:
+        3px solid;
+
+    border-right:
+        3px solid;
+
+}
+
+
+.bottom-left {
+
+    bottom: 0;
+
+    left: 0;
+
+    border-bottom:
+        3px solid;
+
+    border-left:
+        3px solid;
+
+}
+
+
+.bottom-right {
+
+    bottom: 0;
+
+    right: 0;
+
+    border-bottom:
+        3px solid;
+
+    border-right:
+        3px solid;
+
+}
+
+
+/* =====================================================
+   CAMERA LABELS
+====================================================== */
+
+.hd-label {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 20px;
+
+    padding:
+        6px
+        12px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(0,0,0,0.65);
+
+    color: #67e8f9;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+.camera-effect-label {
+
+    position: absolute;
+
+    right: 20px;
+
+    bottom: 20px;
+
+    padding:
+        8px
+        15px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(0,0,0,0.65);
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =====================================================
+   EFFECT PANEL
+====================================================== */
+
+.effect-panel {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+}
+
+
+.current-effect,
+.voice-panel {
+
+    padding: 18px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.04);
+
+}
+
+
+.current-effect span {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: #94a3b8;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+
+.current-effect strong {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 24px;
+
+    color: #22d3ee;
+
+}
+
+
+.voice-panel {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    text-align: left;
+
+}
+
+
+.voice-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(34,211,238,0.12);
+
+}
+
+
+.voice-panel small {
+
+    color: #64748b;
+
+    letter-spacing: 1px;
+
+}
+
+
+.voice-panel p {
+
+    margin-top: 4px;
+
+    color: #e2e8f0;
+
+}
+
+
+/* =====================================================
+   COMMANDS
+====================================================== */
+
+.commands-section {
+
+    margin-top: 35px;
+
+    text-align: center;
+
+}
+
+
+.commands-section h3,
+.effects-section h3 {
+
+    margin-bottom: 15px;
+
+}
+
+
+.command-list {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+
+.command-list div {
+
+    padding:
+        10px
+        16px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.06);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    font-size: 14px;
+
+}
+
+
+.command-list span {
+
+    margin-right: 5px;
+
+}
+
+
+/* =====================================================
+   EFFECTS GRID
+====================================================== */
+
+.effects-section {
+
+    margin-top: 35px;
+
+}
+
+
+.effects-section h3 {
+
+    text-align: center;
+
+}
+
+
+.effects-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(130px, 1fr)
+        );
+
+    gap: 10px;
+
+}
+
+
+.effect-card {
+
+    padding: 15px 10px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.06);
+
+    color: #cbd5e1;
+
+    transition:
+        0.25s;
+
+}
+
+
+.effect-card:hover {
+
+    transform:
+        translateY(-4px);
+
+    background:
+        rgba(34,211,238,0.1);
+
+    border-color:
+        rgba(34,211,238,0.3);
+
+}
+
+
+.effect-card span {
+
+    display: block;
+
+    font-size: 22px;
+
+    margin-bottom: 5px;
+
+}
+
+
+/* =====================================================
+   PHOTO SECTION
+====================================================== */
+
+.photo-section {
+
+    margin-top: 45px;
+
+    padding: 25px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+}
+
+
+.photo-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.photo-title > span {
+
+    font-size: 35px;
+
+}
+
+
+.photo-title h2 {
+
+    font-size: 24px;
+
+}
+
+
+.photo-title p {
+
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+}
+
+
+.photo-preview {
+
+    width: 100%;
+
+    max-width: 900px;
+
+    margin: auto;
+
+}
+
+
+#capturedPhoto {
+
+    display: block;
+
+    width: 100%;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,0.5);
+
+}
+
+
+/* =====================================================
+   PHOTO BUTTONS
+====================================================== */
+
+.photo-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+}
+
+
+.download-button,
+.retake-button {
+
+    padding:
+        13px
+        22px;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    border: none;
+
+}
+
+
+.download-button {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #059669,
+            #10b981
+        );
+
+}
+
+
+.retake-button {
+
+    color: white;
+
+    background:
+        rgba(255,255,255,0.1);
+
+}
+
+
+.download-button:hover,
+.retake-button:hover {
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+/* =====================================================
+   CANVAS
+====================================================== */
+
+#canvas {
+
+    display: none;
+
+}
+
+
+/* =====================================================
+   FOOTER
+====================================================== */
+
+footer {
+
+    padding:
+        20px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,0.06);
+
+}
+
+
+/* =====================================================
+   MOBILE
+====================================================== */
+
+@media (max-width: 700px) {
+
+    .effect-panel {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .main-content {
+
+        padding-top: 30px;
+
+    }
+
+
+    .welcome-content {
+
+        padding: 20px;
+
+    }
+
+
+    .welcome-content h1 {
+
+        font-size: 38px;
+
+    }
+
+
+    .camera-wrapper {
+
+        border-radius: 18px;
+
+    }
+
+
+    .photo-section {
+
+        padding: 15px;
+
+    }
+
+}
